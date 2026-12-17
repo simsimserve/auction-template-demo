@@ -8,8 +8,8 @@
       service_role key in this file or anywhere in the browser.
    ============================================================ */
 window.AUCTION_CONFIG = {
-  SUPABASE_URL: 'https://mwibowhglunvyduuwtnb.supabase.co',
-  SUPABASE_ANON_KEY: 'sb_publishable_jpYx7cUygv18dg0WmGAHDQ_437GtwzX',
+  SUPABASE_URL: 'https://lnajjxmcnzqjfyifmmvq.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_5jYeTpj9GL_PNIvLVv5q5A_EzYoa66d',
 
   /* Shown in the header, page titles and share cards */
   SITE_NAME: 'Antique Auction',
