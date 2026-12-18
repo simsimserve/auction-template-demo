@@ -67,7 +67,7 @@
   }
   function fmtDate(iso) {
     try {
-      return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+      return new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
     } catch (e) { return iso; }
   }
 

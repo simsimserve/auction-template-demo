@@ -2,7 +2,7 @@
   const A = window.Auction, SB = A.SB;
 
   const money = function (v, c) { return A.fmtMoney(v, c || 'EGP'); };
-  const when = function (iso) { try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } };
+  const when = function (iso) { try { return new Date(iso).toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } };
 
   function kpi(label, value, hint) {
     return '<div class="card" style="padding:18px">' +
