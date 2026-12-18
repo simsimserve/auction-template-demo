@@ -63,7 +63,7 @@
     if (cat) q = q.eq('category', cat);
     const { data, error } = await q;
     if (error) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">We can't load the auctions right now. Try refreshing the page.</div>';
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">We can’t load the auctions right now. Try refreshing the page.</div>';
       return;
     }
     const list = data || [];

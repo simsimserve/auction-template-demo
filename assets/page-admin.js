@@ -124,7 +124,7 @@
       const msg = (res.error.message || '') + (res.error.details || '');
       box.innerHTML = msg.indexOf('NOT_ADMIN') >= 0
         ? '<div class="notice warn"><span>🔒</span><div>This page is for the site owner only. Sign in with the admin account.</div></div>'
-        : '<div class="notice err"><div>We can't load the data right now.</div></div>';
+        : '<div class="notice err"><div>We can’t load the data right now.</div></div>';
       return;
     }
     const data = res.data || {};

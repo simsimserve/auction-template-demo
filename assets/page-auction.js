@@ -251,7 +251,7 @@
       const sp = document.getElementById('supportPanel');
       if (sb && (!sp || sp.style.display !== 'flex')) sb.click();
       const inp = document.getElementById('supInput');
-      if (inp) { inp.value = 'I'd like to ask about "' + (auction ? auction.title : '') + '": '; inp.focus(); }
+      if (inp) { inp.value = 'I’d like to ask about "' + (auction ? auction.title : '') + '": '; inp.focus(); }
     }
     function copyByHand(text) {
       try {
@@ -314,7 +314,7 @@
       const sp = document.getElementById('supportPanel');
       if (sb && (!sp || sp.style.display !== 'flex')) sb.click();
       const inp = document.getElementById('supInput');
-      if (inp) { inp.value = 'I'd like to ask about "' + (auction ? auction.title : '') + '": '; inp.focus(); }
+      if (inp) { inp.value = 'I’d like to ask about "' + (auction ? auction.title : '') + '": '; inp.focus(); }
     };
     function openLightbox() {
       let lb = document.getElementById('lightbox');

@@ -116,7 +116,7 @@
     const box = document.getElementById('wonList');
     const { data, error } = await SB.from('auctions').select('*').eq('winner_id', me.id).order('accepted_at', { ascending: false });
     if (error) { box.innerHTML = `<div class="empty">${A.esc(A.mapError(error))}</div>`; return; }
-    if (!data.length) { box.innerHTML = `<div class="empty"><h3>You haven't won an auction yet</h3><p>Bid on a piece, and if the seller accepts your price it will show up here.</p></div>`; return; }
+    if (!data.length) { box.innerHTML = `<div class="empty"><h3>You haven’t won an auction yet</h3><p>Bid on a piece, and if the seller accepts your price it will show up here.</p></div>`; return; }
     box.innerHTML = data.map(a => `
       <div class="row-card">
         <img src="${A.esc(a.images[0] || '')}" alt="">

@@ -75,7 +75,7 @@
   const ERR = {
     AUTH_REQUIRED: 'You need to sign in first.',
     SELLER_ONLY: 'Creating auctions is only available to seller accounts.',
-    SELLER_CANNOT_BID: 'You can't bid on your own item.',
+    SELLER_CANNOT_BID: 'You can’t bid on your own item.',
     AUCTION_CLOSED: 'This auction is closed.',
     AUCTION_ENDED: 'The auction time is up.',
     AUCTION_NOT_FOUND: 'The auction does not exist.',
@@ -453,7 +453,7 @@
     box.innerHTML+='<div style="align-self:flex-end;max-width:85%;background:#1a1207;color:#f6e9c9;padding:8px 11px;border-radius:12px;opacity:.6">'+esc(t)+'</div>';
     box.scrollTop=box.scrollHeight;
     var r=await A.SB.rpc('support_send',{p_session:sid,p_name:'',p_body:t});
-    if(r.error && A.toast) A.toast('We can't send the message right now');
+    if(r.error && A.toast) A.toast('We can’t send the message right now');
     load();
   }
   btn.onclick=function(){ open=!open; panel.style.display=open?'flex':'none'; if(open){ load(); timer=setInterval(load,15000); } else if(timer){ clearInterval(timer); timer=null; } };

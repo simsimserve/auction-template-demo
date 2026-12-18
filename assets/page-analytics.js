@@ -29,8 +29,8 @@
     if (error) {
       const msg = (error.message || '') + (error.details || '');
       box.innerHTML = msg.indexOf('NOT_ADMIN') >= 0
-        ? '<div class="notice warn"><span>🔒</span><div>This page is for the site owner's account only.</div></div>'
-        : '<div class="notice err"><div>We can't load the numbers right now.</div></div>';
+        ? '<div class="notice warn"><span>🔒</span><div>This page is for the site owner’s account only.</div></div>'
+        : '<div class="notice err"><div>We can’t load the numbers right now.</div></div>';
       return;
     }
     const s = data || {};

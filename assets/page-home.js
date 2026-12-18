@@ -78,7 +78,7 @@
       .limit(60);
     if (error) {
       document.getElementById('grid').innerHTML =
-        `<div class="empty" style="grid-column:1/-1">We can't load the auctions right now. Try refreshing the page.</div>`;
+        `<div class="empty" style="grid-column:1/-1">We can’t load the auctions right now. Try refreshing the page.</div>`;
       console.error(error);
       return;
     }
