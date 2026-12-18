@@ -39,12 +39,12 @@
     document.getElementById('loginForm').onsubmit = async (e) => {
       e.preventDefault();
       const btn = document.getElementById('li_btn');
-      btn.disabled = true; btn.textContent = 'بيدخل…';
+      btn.disabled = true; btn.textContent = 'Visitors…';
       const { error } = await SB.auth.signInWithPassword({
         email: document.getElementById('li_email').value.trim(),
         password: document.getElementById('li_pass').value
       });
-      btn.disabled = false; btn.textContent = 'دخول';
+      btn.disabled = false; btn.textContent = 'Sign in';
       if (error) return msg(document.getElementById('li_msg'), A.mapError(error));
       location.href = nextUrl();
     };
@@ -56,22 +56,22 @@
       const email = document.getElementById('rg_email').value.trim();
       const pass = document.getElementById('rg_pass').value;
       const phone = document.getElementById('rg_phone').value.trim();
-      if (name.length < 2) return msg(document.getElementById('rg_msg'), 'اكتب اسمك الكامل.');
-      if (pass.length < 6) return msg(document.getElementById('rg_msg'), 'الباسورد 6 حروف على الأقل.');
+      if (name.length < 2) return msg(document.getElementById('rg_msg'), 'Enter your full name.');
+      if (pass.length < 6) return msg(document.getElementById('rg_msg'), 'The password must be at least 6 characters.');
 
-      btn.disabled = true; btn.textContent = 'بنعمل الحساب…';
+      btn.disabled = true; btn.textContent = 'Creating the account…';
       const { data, error } = await SB.auth.signUp({
         email, password: pass,
         options: { data: { full_name: name, role: role, phone: phone || null } }
       });
-      btn.disabled = false; btn.textContent = 'إنشاء الحساب';
+      btn.disabled = false; btn.textContent = 'Create account';
       if (error) return msg(document.getElementById('rg_msg'), A.mapError(error));
       A.track('signup');
 
       if (data.session) { location.href = nextUrl(); return; }
       const { error: e2 } = await SB.auth.signInWithPassword({ email, password: pass });
       if (!e2) { location.href = nextUrl(); return; }
-      msg(document.getElementById('rg_msg'), 'تم إنشاء الحساب. سجّل دخول دلوقتي.', 'ok');
+      msg(document.getElementById('rg_msg'), 'Account created. Sign in now.', 'ok');
       show('login');
       document.getElementById('li_email').value = email;
     };

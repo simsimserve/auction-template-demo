@@ -1,0 +1,45 @@
+ANTIQUE AUCTION TEMPLATE — LICENSE
+==================================
+
+Copyright (c) 2026. All rights reserved.
+
+1. GRANT OF LICENSE
+   Upon purchase, you are granted a non-exclusive, non-transferable licence to
+   use this template to build ONE end product (one live website), whether
+   personal or commercial, for yourself or for a single client.
+
+2. YOU MAY
+   - Modify the code, design, text and data to fit your project.
+   - Use it for a commercial website, including one that earns revenue.
+   - Hand the finished website to a client, as long as you keep no copy for
+     resale.
+
+3. YOU MAY NOT
+   - Resell, sublicense, redistribute, publish or give away the template source
+     code, in whole or in part, as a template, starter kit, boilerplate or any
+     competing product.
+   - Include the source code in a product whose main value is the code itself.
+   - Claim authorship of the original template.
+   - Use the template for unlawful activity or to build a site that deceives
+     buyers (for example fake listings, fake bids or non-existent goods).
+
+4. EXTENDED USE
+   If you need the template for more than one end product, or you want to
+   redistribute it, contact the seller for an extended licence.
+
+5. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+   USE OF THE SOFTWARE.
+
+6. THIRD-PARTY SERVICES
+   The template integrates with Supabase and (optionally) an email provider.
+   Their terms and pricing apply to your own accounts. The template ships with
+   no API keys and no third-party paid assets.
+
+7. DEMO CONTENT
+   The demo auctions, images and guide articles are placeholders for
+   demonstration. Replace them with your own content before launch. You are
+   responsible for the accuracy of any listing you publish.

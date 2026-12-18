@@ -1,4 +1,4 @@
-/* صفحة قسم — بتحمّل مزادات القسم وتعرضها + بيانات منظمة Product/Offer */
+/* Category page — loads the auctions in the category and renders them + Structured data Product/Offer */
 (function () {
   const A = window.Auction, SB = A.SB;
   const cat = (document.body.getAttribute('data-cat') || '').trim();
@@ -8,10 +8,10 @@
     const img = (a.images && a.images[0]) || '';
     const cur = a.highest_bid || a.start_price;
     const pill = a.status === 'live'
-      ? (t.over ? '<span class="pill">انتهى الوقت</span>' : '<span class="pill live">مزاد شغّال</span>')
-      : a.status === 'accepted' ? '<span class="pill done">اتقفل — فيه فائز</span>' : '<span class="pill">اتقفل</span>';
+      ? (t.over ? '<span class="pill">Time is up</span>' : '<span class="pill live">Auction live</span>')
+      : a.status === 'accepted' ? '<span class="pill done">Closed — has a winner</span>' : '<span class="pill">Closed</span>';
     const n = a.bid_count || 0;
-    const bidTag = n ? `<span class="bid-tag">${n === 1 ? 'مزايدة واحدة' : n + ' مزايدة'}</span>` : '';
+    const bidTag = n ? `<span class="bid-tag">${n === 1 ? 'one bid' : n + ' bid'}</span>` : '';
     return `
     <a class="card reveal" data-tilt style="transition-delay:${Math.min(i, 8) * 45}ms" href="auction.html?id=${encodeURIComponent(a.id)}">
       <div class="card-media">
@@ -19,12 +19,12 @@
         ${pill}${bidTag}
       </div>
       <div class="card-body">
-        <div class="card-cat">${A.esc(a.category || 'قطعة نادرة')}</div>
+        <div class="card-cat">${A.esc(a.category || 'Rare piece')}</div>
         <div class="card-title">${A.esc(a.title)}</div>
         <div class="card-meta"><span class="avatar">${A.initials(a.seller_name)}</span><span>${A.esc(a.seller_name)}</span></div>
         <div class="card-foot">
-          <div class="price">${A.fmtMoney(cur, a.currency)}<small>${a.highest_bid ? 'أعلى سعر — ' + A.esc(a.highest_bidder_name || '') : 'سعر الافتتاح'}</small></div>
-          <div class="countdown ${t.urgent && !t.over ? 'urgent' : ''}">${t.over ? 'انتهى' : 'باقي ' + t.text}</div>
+          <div class="price">${A.fmtMoney(cur, a.currency)}<small>${a.highest_bid ? 'Highest bid — ' + A.esc(a.highest_bidder_name || '') : 'Starting price'}</small></div>
+          <div class="countdown ${t.urgent && !t.over ? 'urgent' : ''}">${t.over ? 'Ended' : 'Remaining ' + t.text}</div>
         </div>
       </div>
     </a>`;
@@ -34,7 +34,7 @@
     const items = list.slice(0, 20).map((a, i) => ({
       '@type': 'ListItem', 'position': i + 1,
       'item': {
-        '@type': 'Product', 'name': a.title, 'category': a.category || 'تحف وأنتيكات',
+        '@type': 'Product', 'name': a.title, 'category': a.category || 'Antiques and collectibles',
         'image': (a.images && a.images[0]) || undefined,
         'offers': {
           '@type': 'Offer', 'price': Number(a.highest_bid || a.start_price || 0),
@@ -63,7 +63,7 @@
     if (cat) q = q.eq('category', cat);
     const { data, error } = await q;
     if (error) {
-      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">مش قادرين نحمّل المزادات دلوقتي. جرّب تحديث الصفحة.</div>';
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1">We can't load the auctions right now. Try refreshing the page.</div>';
       return;
     }
     const list = data || [];
@@ -76,9 +76,9 @@
     }
     if (!list.length) {
       grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
-        <h3>مفيش مزادات ${cat ? 'في قسم ' + A.esc(cat) : ''} دلوقتي</h3>
-        <p>القسم لسه فاضي. لو عندك قطعة من النوع ده، اعرضها وكن أول واحد.</p>
-        <a class="btn btn-gold" href="dashboard.html?tab=new">اعرض قطعتك</a></div>`;
+        <h3>No auctions ${cat ? 'in category ' + A.esc(cat) : ''} just now</h3>
+        <p>The category is still empty. If you have a piece of this kind, list it and be the first.</p>
+        <a class="btn btn-gold" href="dashboard.html?tab=new">List your piece</a></div>`;
       return;
     }
     grid.innerHTML = list.map(cardHTML).join('');

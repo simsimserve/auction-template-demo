@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.paypal.com https://www.sandbox.paypal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.paypal.com; frame-src https://www.paypal.com https://www.sandbox.paypal.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة التحكم — مزاد أنتيك</title>
+<title>Dashboard — Antique Auction</title>
 <link rel="stylesheet" href="assets/style.css?v=7">
 <style>
   .seller-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:10px}
@@ -25,18 +25,18 @@
 <main class="container section">
   <div class="section-head">
     <div>
-      <h1 style="font-size:34px">لوحة التحكم</h1>
+      <h1 style="font-size:34px">Dashboard</h1>
       <p class="muted" id="whoami">—</p>
     </div>
     <div id="roleBadge"></div>
   </div>
 
   <div class="tabs" id="tabs">
-    <button class="tab on" data-tab="mine">مزاداتي</button>
-    <button class="tab" data-tab="new">مزاد جديد</button>
-    <button class="tab" data-tab="bids">مزايداتي</button>
-    <button class="tab" data-tab="won">اللي كسبته</button>
-    <button class="tab" data-tab="notifs">الإشعارات</button>
+    <button class="tab on" data-tab="mine">My auctions</button>
+    <button class="tab" data-tab="new">New auction</button>
+    <button class="tab" data-tab="bids">My bids</button>
+    <button class="tab" data-tab="won">Won</button>
+    <button class="tab" data-tab="notifs">Notifications</button>
   </div>
 
   <section id="tab-mine" class="tabpane">
@@ -45,48 +45,48 @@
 
   <section id="tab-new" class="tabpane" style="display:none">
     <div class="panel" style="max-width:760px">
-      <h2 style="margin-bottom:6px">قطعة جديدة للمزاد</h2>
-      <p class="muted small" style="margin-bottom:18px">كل حاجة بتتراجع على السيرفر قبل النشر: العنوان، الوصف، السعر، ومدة المزاد.</p>
+      <h2 style="margin-bottom:6px">New auction piece</h2>
+      <p class="muted small" style="margin-bottom:18px">Everything is checked on the server before publishing: title, description, price and auction length.</p>
       <form id="newForm">
-        <div class="field"><label>عنوان القطعة</label><input class="input" id="f_title" required minlength="3" maxlength="120" placeholder="مثال: ساعة جيب نحاسية من الثلاثينيات"></div>
-        <div class="field"><label>الوصف</label><textarea class="textarea" id="f_desc" required minlength="10" maxlength="5000" placeholder="اكتب حالة القطعة، تاريخها، وأي عيوب بصراحة."></textarea></div>
+        <div class="field"><label>Item title</label><input class="input" id="f_title" required minlength="3" maxlength="120" placeholder="e.g. Brass pocket watch from the 1930s"></div>
+        <div class="field"><label>Description</label><textarea class="textarea" id="f_desc" required minlength="10" maxlength="5000" placeholder="Describe the condition, its history and any flaws honestly."></textarea></div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
-          <div class="field"><label>القسم</label>
+          <div class="field"><label>Category</label>
             <select class="select" id="f_cat">
-              <option>ساعات</option><option>فضة</option><option>سجاد</option>
-              <option>لوحات</option><option>أثاث</option><option>عملات</option><option>أخرى</option>
+              <option>Watches</option><option>Silver</option><option>Rugs</option>
+              <option>Paintings</option><option>Furniture</option><option>Coins</option><option>Other</option>
             </select>
           </div>
-          <div class="field"><label>الحالة</label>
+          <div class="field"><label>Condition</label>
             <select class="select" id="f_cond">
-              <option>ممتاز</option><option>جيد جدًا</option><option>جيد</option><option>مقبول</option>
+              <option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option>
             </select>
           </div>
         </div>
-        <div class="field"><label>العصر / الحقبة (اختياري)</label><input class="input" id="f_era" maxlength="60" placeholder="مثال: أوائل القرن العشرين"></div>
+        <div class="field"><label>Era (optional)</label><input class="input" id="f_era" maxlength="60" placeholder="e.g. early 20th century"></div>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
-          <div class="field"><label>العملة</label>
-            <select class="select" id="f_cur"><option value="EGP">جنيه مصري</option><option value="USD">دولار</option></select>
+          <div class="field"><label>Currency</label>
+            <select class="select" id="f_cur"><option value="EGP">Egyptian pound</option><option value="USD">US dollar</option></select>
           </div>
-          <div class="field"><label>سعر الافتتاح</label><input class="input" type="number" id="f_start" min="1" step="1" value="100" required></div>
-          <div class="field"><label>أقل زيادة</label><input class="input" type="number" id="f_inc" min="1" step="1" value="10" required></div>
+          <div class="field"><label>Starting price</label><input class="input" type="number" id="f_start" min="1" step="1" value="100" required></div>
+          <div class="field"><label>Minimum increment</label><input class="input" type="number" id="f_inc" min="1" step="1" value="10" required></div>
         </div>
-        <div class="field"><label>مدة المزاد</label>
+        <div class="field"><label>Auction length</label>
           <select class="select" id="f_dur">
-            <option value="24">24 ساعة</option>
-            <option value="48">48 ساعة</option>
-            <option value="72">3 أيام</option>
-            <option value="168">أسبوع</option>
-            <option value="336">أسبوعين</option>
+            <option value="24">24 hours</option>
+            <option value="48">48 hours</option>
+            <option value="72">3 days</option>
+            <option value="168">1 week</option>
+            <option value="336">2 weeks</option>
           </select>
         </div>
         <div class="field">
-          <label>صور القطعة (1 – 6 صور، JPG/PNG/WEBP، أقصى 5 ميجا للصورة)</label>
+          <label>Item photos (1 – 6 photos, JPG/PNG/WEBPmax 5 MB per photo)</label>
           <input class="input" type="file" id="f_images" accept="image/jpeg,image/png,image/webp" multiple>
-          <span class="hint">الصور بتترفع على مساحة تخزين محمية، والأنواع والأحجام بتتحقق على السيرفر كمان.</span>
+          <span class="hint">Photos are uploaded to protected storage, and types and sizes are validated on the server too.</span>
         </div>
         <div id="preview" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"></div>
-        <button class="btn btn-gold" type="submit" id="f_submit">نشر المزاد</button>
+        <button class="btn btn-gold" type="submit" id="f_submit">Publish auction</button>
         <div id="newMsg" style="margin-top:12px"></div>
       </form>
     </div>
@@ -102,7 +102,7 @@
 
   <section id="tab-notifs" class="tabpane" style="display:none">
     <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
-      <button class="btn btn-outline btn-sm" id="markRead">تحديد الكل كمقروء</button>
+      <button class="btn btn-outline btn-sm" id="markRead">Mark all as read</button>
     </div>
     <div class="stack" id="notifList"><div class="loading">…</div></div>
   </section>

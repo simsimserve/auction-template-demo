@@ -13,7 +13,7 @@ window.AUCTION_CONFIG = {
 
   /* Shown in the header, page titles and share cards */
   SITE_NAME: 'Antique Auction',
-  SITE_NAME_AR: 'مزاد أنتيك',
+  SITE_NAME_AR: 'Antique Auction',
 
   /* PayPal is a UI placeholder until you connect a live account */
   PAYPAL: { mode: 'pending_activation', clientIdConfigured: false },

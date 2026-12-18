@@ -10,7 +10,7 @@
 
   function bars(map, max) {
     const keys = Object.keys(map || {});
-    if (!keys.length) return '<div class="empty">مفيش بيانات لسه.</div>';
+    if (!keys.length) return '<div class="empty">No data yet.</div>';
     const top = max || Math.max.apply(null, keys.map(function (k) { return map[k]; })) || 1;
     return keys.map(function (k) {
       const w = Math.max(4, Math.round(map[k] / top * 100));
@@ -29,8 +29,8 @@
     if (error) {
       const msg = (error.message || '') + (error.details || '');
       box.innerHTML = msg.indexOf('NOT_ADMIN') >= 0
-        ? '<div class="notice warn"><span>🔒</span><div>الصفحة دي لحساب صاحب الموقع بس.</div></div>'
-        : '<div class="notice err"><div>مش قادرين نحمّل الأرقام دلوقتي.</div></div>';
+        ? '<div class="notice warn"><span>🔒</span><div>This page is for the site owner's account only.</div></div>'
+        : '<div class="notice err"><div>We can't load the numbers right now.</div></div>';
       return;
     }
     const s = data || {};
@@ -40,20 +40,20 @@
     (s.top_auctions || []).forEach(function (t) { topAuctions[t.title] = t.views; });
     box.innerHTML =
       '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">' +
-        stat('مشاهدات الصفحات', s.pageviews || 0, 'من غير زيارات الإدارة') +
-        stat('متصفحات فريدة', s.visitors || 0, 'من غير الإدارة') +
-        stat('خرجوا من أول صفحة', s.single_page_sessions || 0, 'من غير أي تصفح تاني') +
-        stat('مشاهدات النهاردة', s.today_pageviews || 0, 'من نص الليل') +
-        stat('متصفحات النهاردة', s.today_visitors || 0, '') +
-        stat('حسابات مسجلة', s.signups || 0, 'بائع + مشتري') +
-        stat('مزايدات', s.bids || 0, 'كل المزادات') +
-        stat('مزادات', s.auctions || 0, '') +
+        stat('Page views', s.pageviews || 0, 'excluding admin visits') +
+        stat('Unique browsers', s.visitors || 0, 'excluding staff') +
+        stat('Bounced visitors', s.single_page_sessions || 0, 'without any further page views') +
+        stat('Views today', s.today_pageviews || 0, 'since midnight') +
+        stat('Browsers today', s.today_visitors || 0, '') +
+        stat('Registered accounts', s.signups || 0, 'Seller + Buyer') +
+        stat('bids', s.bids || 0, 'All auctions') +
+        stat('Auctions', s.auctions || 0, '') +
       '</div>' +
-      '<div class="panel" style="margin-top:22px"><h3 style="margin-bottom:14px">الصفحات الأكثر زيارة</h3>' + bars(s.by_path) + '</div>' +
-      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">مصادر الزيارة</h3>' + bars(s.by_source) + '</div>' +
-      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">آخر 14 يوم</h3>' + bars(days) + '</div>' +
-      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">القطع الأكثر مشاهدة</h3>' + bars(topAuctions) + '</div>' +
-      '<p class="hint" style="margin-top:16px">مفيش تخزين لأي بيانات شخصية: بنسجّل نوع الحدث، اسم الصفحة، مصدر الزيارة، ونوع الجهاز، ومعرّف عشوائي بيتغير لو المستخدم مسح بيانات المتصفح.</p>';
+      '<div class="panel" style="margin-top:22px"><h3 style="margin-bottom:14px">Most visited pages</h3>' + bars(s.by_path) + '</div>' +
+      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">Traffic sources</h3>' + bars(s.by_source) + '</div>' +
+      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">Last 14 days</h3>' + bars(days) + '</div>' +
+      '<div class="panel" style="margin-top:18px"><h3 style="margin-bottom:14px">Most viewed pieces</h3>' + bars(topAuctions) + '</div>' +
+      '<p class="hint" style="margin-top:16px">No personal data is stored: we record the event type, the page name, the traffic source and the device type, plus a random identifier that changes if the user clears their browser data.</p>';
   }
 
   document.addEventListener('DOMContentLoaded', async function () {

@@ -7,20 +7,20 @@
     const img = (a.images && a.images[0]) || '';
     const cur = a.highest_bid || a.start_price;
     const pill = a.status === 'live'
-      ? (t.over ? `<span class="pill">انتهى الوقت</span>` : `<span class="pill live">مزاد شغّال</span>`)
-      : a.status === 'accepted' ? `<span class="pill done">اتقفل — فيه فائز</span>` : `<span class="pill">اتقفل</span>`;
+      ? (t.over ? `<span class="pill">Time is up</span>` : `<span class="pill live">Auction live</span>`)
+      : a.status === 'accepted' ? `<span class="pill done">Closed — has a winner</span>` : `<span class="pill">Closed</span>`;
     const n = a.bid_count || 0;
-    const bidWord = n === 1 ? 'مزايدة واحدة' : n === 2 ? 'مزايدتان' : n >= 3 && n <= 10 ? `${n} مزايدات` : `${n} مزايدة`;
+    const bidWord = n === 1 ? 'one bid' : n === 2 ? 'two bids' : n >= 3 && n <= 10 ? `${n} bids` : `${n} bid`;
     const bidTag = n ? `<span class="bid-tag">${bidWord}</span>` : '';
     return `
     <a class="card reveal" data-tilt style="transition-delay:${Math.min(i, 8) * 45}ms" href="auction.html?id=${encodeURIComponent(a.id)}">
       <div class="card-media">
         ${img ? `<img src="${A.esc(img)}" alt="${A.esc(a.title)}" loading="lazy">` : ''}
         ${pill}${bidTag}
-        <button class="card-share" type="button" data-share="${A.esc(a.id)}" title="شارك القطعة" aria-label="شارك القطعة" style="position:absolute;top:10px;left:10px;z-index:3;background:rgba(12,9,6,.74);color:#f6e9c9;border:0;border-radius:999px;padding:6px 11px;font:700 12px Tajawal,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px">شارك</button>
+        <button class="card-share" type="button" data-share="${A.esc(a.id)}" title="Share the item" aria-label="Share the item" style="position:absolute;top:10px;left:10px;z-index:3;background:rgba(12,9,6,.74);color:#f6e9c9;border:0;border-radius:999px;padding:6px 11px;font:700 12px Tajawal,sans-serif;cursor:pointer;display:flex;align-items:center;gap:5px">Share</button>
       </div>
       <div class="card-body">
-        <div class="card-cat">${A.esc(a.category || 'قطعة نادرة')}</div>
+        <div class="card-cat">${A.esc(a.category || 'Rare piece')}</div>
         <div class="card-title">${A.esc(a.title)}</div>
         <div class="card-meta">
           <span class="avatar">${A.initials(a.seller_name)}</span>
@@ -28,9 +28,9 @@
         </div>
         <div class="card-foot">
           <div class="price">${A.fmtMoney(cur, a.currency)}
-            <small>${a.highest_bid ? 'أعلى سعر — ' + A.esc(a.highest_bidder_name || '') : 'سعر الافتتاح'}</small>
+            <small>${a.highest_bid ? 'Highest bid — ' + A.esc(a.highest_bidder_name || '') : 'Starting price'}</small>
           </div>
-          <div class="countdown ${t.urgent && !t.over ? 'urgent' : ''}">${t.over ? 'انتهى' : 'باقي ' + t.text}</div>
+          <div class="countdown ${t.urgent && !t.over ? 'urgent' : ''}">${t.over ? 'Ended' : 'Remaining ' + t.text}</div>
         </div>
       </div>
     </a>`;
@@ -39,9 +39,9 @@
   function shareItem(a) {
     var url = new URL('p/' + encodeURIComponent(a.id) + '.html', location.href).href;
     var price = a.highest_bid != null
-      ? 'أعلى سعر ' + A.fmtMoney(a.highest_bid, a.currency)
-      : 'سعر الافتتاح ' + A.fmtMoney(a.start_price, a.currency);
-    var text = '«' + a.title + '» في مزاد مزاد أنتيك' + '\n' + price + '\nشوف القطعة: ' + url + '\nأي استفسار عن طريق الموقع.';
+      ? 'Highest bid ' + A.fmtMoney(a.highest_bid, a.currency)
+      : 'Starting price ' + A.fmtMoney(a.start_price, a.currency);
+    var text = '«' + a.title + '» on Antique Auction' + '\n' + price + '\nView the item: ' + url + '\nAny questions, ask through the site.';
     if (navigator.share) {
       navigator.share({ title: a.title, text: text, url: url }).catch(function () {});
       return;
@@ -54,9 +54,9 @@
     const list = cat === 'all' ? all : all.filter(a => a.category === cat);
     if (!list.length) {
       grid.innerHTML = `<div class="empty" style="grid-column:1/-1">
-        <h3>مفيش مزادات في القسم ده لسه</h3>
-        <p>خليك أول واحد يعرض قطعة.</p>
-        <a class="btn btn-gold" href="dashboard.html?tab=new">اعرض قطعتك</a></div>`;
+        <h3>No auctions in this category yet</h3>
+        <p>Be the first to list a piece.</p>
+        <a class="btn btn-gold" href="dashboard.html?tab=new">List your piece</a></div>`;
       return;
     }
     grid.innerHTML = list.map(cardHTML).join('');
@@ -78,7 +78,7 @@
       .limit(60);
     if (error) {
       document.getElementById('grid').innerHTML =
-        `<div class="empty" style="grid-column:1/-1">مش قادرين نحمّل المزادات دلوقتي. جرّب تحديث الصفحة.</div>`;
+        `<div class="empty" style="grid-column:1/-1">We can't load the auctions right now. Try refreshing the page.</div>`;
       console.error(error);
       return;
     }
@@ -108,16 +108,16 @@
     if (hero && hero.images && hero.images[0]) {
       heroCard.innerHTML = `
         <img src="${A.esc(hero.images[0])}" alt="${A.esc(hero.title)}">
-        <span class="tag">${A.esc(hero.category || 'قطعة مميزة')}</span>
+        <span class="tag">${A.esc(hero.category || 'Featured piece')}</span>
         <div class="info">
           <div class="t">${A.esc(hero.title)}</div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
             <span style="color:var(--gold-2);font-weight:800;font-size:18px">${A.fmtMoney(hero.highest_bid || hero.start_price, hero.currency)}</span>
-            <a class="btn btn-gold btn-sm" href="auction.html?id=${encodeURIComponent(hero.id)}">زايد دلوقتي</a>
+            <a class="btn btn-gold btn-sm" href="auction.html?id=${encodeURIComponent(hero.id)}">Bid now</a>
           </div>
         </div>`;
     } else {
-      heroCard.innerHTML = `<div class="empty" style="height:100%;display:grid;place-items:center;background:transparent;border:none;color:#b8ab93">أول مزاد هيظهر هنا</div>`;
+      heroCard.innerHTML = `<div class="empty" style="height:100%;display:grid;place-items:center;background:transparent;border:none;color:#b8ab93">The first auction will appear here</div>`;
     }
     A.reveal(); A.tilt();
   }
@@ -126,7 +126,7 @@
     const items = list.slice(0, 20).map((a, i) => ({
       '@type': 'ListItem', 'position': i + 1,
       'item': {
-        '@type': 'Product', 'name': a.title, 'category': a.category || 'تحف وأنتيكات',
+        '@type': 'Product', 'name': a.title, 'category': a.category || 'Antiques and collectibles',
         'image': (a.images && a.images[0]) || undefined,
         'offers': {
           '@type': 'Offer', 'price': Number(a.highest_bid || a.start_price || 0),
